@@ -1,6 +1,6 @@
 {
   "name": "simple-project",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Learning TypeScript library: package.json, SemVer, dotenv, types, interfaces, classes, generics",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
