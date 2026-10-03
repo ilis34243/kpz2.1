@@ -17,6 +17,22 @@ export type NumberFormatOptions = {
 
 export function formatNumber(value: number, options?: NumberFormatOptions): string {
   const precision = options?.precision ?? Number(process.env.APP_PRECISION ?? 2);
-
   return value.toFixed(precision);
+}
+
+export interface User {
+  id: number;
+  name: string;
+}
+
+export function groupBy<T>(arr: T[], key: keyof T): Record<string, T[]> {
+  return arr.reduce(
+    (acc, item) => {
+      const group = String(item[key]);
+      acc[group] = acc[group] ?? [];
+      acc[group].push(item);
+      return acc;
+    },
+    {} as Record<string, T[]>,
+  );
 }
